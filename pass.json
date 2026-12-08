@@ -1,0 +1,82 @@
+{
+  "baseline": [
+    {
+      "id": "report-reader",
+      "effect": "allow",
+      "actions": [
+        "report:read"
+      ],
+      "resources": [
+        "reports:team-a/*"
+      ]
+    },
+    {
+      "id": "retain-archive",
+      "effect": "deny",
+      "actions": [
+        "report:delete"
+      ],
+      "resources": [
+        "reports:team-a/archive/*"
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "id": "report-reader",
+      "effect": "allow",
+      "actions": [
+        "report:read"
+      ],
+      "resources": [
+        "reports:team-a/*"
+      ]
+    },
+    {
+      "id": "retain-archive",
+      "effect": "deny",
+      "actions": [
+        "report:delete"
+      ],
+      "resources": [
+        "reports:team-a/archive/*"
+      ]
+    },
+    {
+      "id": "metadata-reader",
+      "effect": "allow",
+      "actions": [
+        "report:metadata"
+      ],
+      "resources": [
+        "reports:team-a/*"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "team-can-read",
+      "action": "Report:Read",
+      "resource": "reports:team-a/monthly",
+      "expected": "allow"
+    },
+    {
+      "id": "other-team-stays-private",
+      "action": "report:read",
+      "resource": "reports:team-b/monthly",
+      "expected": "deny"
+    },
+    {
+      "id": "archive-is-retained",
+      "action": "report:delete",
+      "resource": "reports:team-a/archive/old",
+      "expected": "deny"
+    },
+    {
+      "id": "deliberate-metadata-access",
+      "action": "report:metadata",
+      "resource": "reports:team-a/monthly",
+      "expected": "allow"
+    }
+  ]
+}
