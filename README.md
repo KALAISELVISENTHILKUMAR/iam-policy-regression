@@ -1,6 +1,14 @@
 # IAM Policy Regression
 
-An offline access-policy regression gate. Compare intended access in a baseline and proposed policy, verify explicitly supplied access cases, and report changed decisions with the matching rule IDs. All examples use **MiniIAM v1**, a fictitious model, and never access a real cloud account.
+A local and GitHub-hosted access-policy regression gate. Compare intended access in a baseline and proposed policy, verify explicitly supplied access cases, and report changed decisions with the matching rule IDs. All examples use **MiniIAM v1**, a fictitious model, and never access a real cloud account.
+
+## Run in GitHub Actions
+
+The workflow runs on pushes to trusted `main` and can be dispatched with `main` selected. [Verified hosted run](https://github.com/KALAISELVISENTHILKUMAR/iam-policy-regression/actions/runs/48715938671) passed the Python suites, allowed the four reviewed cases, and detected a deliberate policy regression in a synthetic fixture. Read the run’s job summary for the check results and input digests.
+
+To validate your own fictional, normalized rule array, add `ci-input/candidate.json` (maximum 512 KiB) on a reviewed main change or in your authorized fork. This repository is public: never commit raw IAM policies, credentials, account IDs, or private resource identifiers. The runner reads only candidate rules from that file, not expectations. It evaluates against `pass.json`’s baseline and cases and fails on malformed data or unexpected decisions. Review changes to the fixtures and workflow separately from candidate edits; the reported digest identifies the inputs but does not certify reviewer approval.
+
+Local equivalent: `python3 ci_verify.py` on Linux. This is an on-push check, not continuous cloud monitoring.
 
 ## Setup and demo
 
@@ -24,7 +32,7 @@ A case has a unique `id`, concrete `action` and `resource`, and an `expected` ca
 
 Tests only the supplied cases. It neither models AWS IAM nor analyses conditions, roles, sessions, org boundaries, policy simulation APIs, or transitive permissions. It does not enumerate or recommend escalation paths. Try adding a negative case for a new resource namespace and explain why default denial should remain in effect.
 
-Status: AI-assisted portfolio starter; verified locally, not a production policy engine.
+Status: AI-assisted portfolio starter; verified locally and in GitHub Actions, not a production policy engine.
 
 ## Local continuous intake
 
